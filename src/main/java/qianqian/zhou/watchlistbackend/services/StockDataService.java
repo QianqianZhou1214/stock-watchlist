@@ -13,4 +13,5 @@ public interface StockDataService {
      * @return A list of StockData
      */
     List<StockData> getAllStocks();
+    List<StockData> searchStocks(String text);
 }

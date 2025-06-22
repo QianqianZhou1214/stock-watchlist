@@ -8,10 +8,13 @@ import qianqian.zhou.watchlistbackend.models.StockData;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Implementation of StockDataService that loads mock stock data from JSON file once application starts.
  * JSON file will be structured as a list of stock objects.
+ * Method to retrieve all stocks data.
+ * Method to search stocks by stock symbols or company names.
  */
 @Service
 public class StockDataServiceImpl implements StockDataService{
@@ -28,5 +31,14 @@ public class StockDataServiceImpl implements StockDataService{
     @Override
     public List<StockData> getAllStocks() {
         return stockDataList;
+    }
+
+    @Override
+    public List<StockData> searchStocks(String text) {
+        return stockDataList.stream()
+                .filter(stock ->
+                        stock.getSymbol().toLowerCase().contains(text.toLowerCase()) ||
+                        stock.getCompanyName().toLowerCase().contains(text.toLowerCase()))
+                .collect(Collectors.toList());
     }
 }

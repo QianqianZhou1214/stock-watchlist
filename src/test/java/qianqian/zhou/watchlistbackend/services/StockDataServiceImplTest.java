@@ -1,5 +1,6 @@
 package qianqian.zhou.watchlistbackend.services;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import qianqian.zhou.watchlistbackend.models.StockData;
 
@@ -10,9 +11,13 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class StockDataServiceImplTest {
 
+    private StockDataServiceImpl stockDataService;
+    @BeforeEach
+    void setUp() throws IOException {
+        stockDataService = new StockDataServiceImpl();
+    }
     @Test
     void testStockDataLoading() throws IOException {
-        StockDataServiceImpl stockDataService = new StockDataServiceImpl();
         List<StockData> stocks = stockDataService.getAllStocks();
 
         assertNotNull(stocks);
@@ -21,6 +26,16 @@ class StockDataServiceImplTest {
         StockData first = stocks.get(0);
         assertNotNull(first.getSymbol());
         assertNotNull(first.getCompanyName());
+    }
+
+    @Test
+    void testSearchStocks() {
+        List<StockData> stocks = stockDataService.searchStocks("AAPL");
+        assertFalse(stocks.isEmpty());
+        assertTrue(stocks.stream().anyMatch(stock ->
+                stock.getSymbol().equalsIgnoreCase("AAPL") ||
+                stock.getCompanyName().toLowerCase().contains("appl")
+        ));
     }
 
 }

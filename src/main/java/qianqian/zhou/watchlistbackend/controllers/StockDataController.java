@@ -18,4 +18,9 @@ public class StockDataController {
         return stockDataService.getAllStocks();
     }
 
+    @GetMapping("/search")
+    public List<StockData> searchStocks(@RequestParam("text") String text) {
+        return stockDataService.searchStocks(text);
+    }
+
 }
