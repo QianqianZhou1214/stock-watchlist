@@ -15,6 +15,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/watchlist")
 @RequiredArgsConstructor
+@CrossOrigin("http://localhost:3000")
 public class WatchlistController {
 
     private final WatchlistService watchlistService;
