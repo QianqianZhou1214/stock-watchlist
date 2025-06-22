@@ -13,7 +13,6 @@ import lombok.Data;
 @Data
 @AllArgsConstructor
 public class WatchlistDTO {
-    private Long id;
 
     private String companyName;
 

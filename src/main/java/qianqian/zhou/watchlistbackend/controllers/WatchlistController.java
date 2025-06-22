@@ -34,13 +34,13 @@ public class WatchlistController {
                 .watchlistToWatchlistDto(watchlist));
 
         HttpHeaders headers = new HttpHeaders();
-        headers.add("Location", "/api/watchlist/" + addedStock.getId());
+        headers.add("Location", "/api/watchlist/" + addedStock.getSymbol());
         return new ResponseEntity<>(addedStock, headers, HttpStatus.CREATED);
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteFromWatchlist(@PathVariable("id") Long id) {
-        watchlistService.removeFromWatchlistById(id);
+    @DeleteMapping("/{symbol}")
+    public ResponseEntity<String> deleteFromWatchlist(@PathVariable("symbol") String symbol) {
+        watchlistService.removeFromWatchlistBySymbol(symbol);
         return ResponseEntity.ok("Removed successfully!");
 
     }

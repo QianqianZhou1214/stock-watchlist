@@ -12,5 +12,5 @@ public interface WatchlistService {
 
     WatchlistDTO addToWatchlist(WatchlistDTO watchlistDTO);
 
-    boolean removeFromWatchlistById(Long id);
+    boolean removeFromWatchlistBySymbol(String symbol);
 }

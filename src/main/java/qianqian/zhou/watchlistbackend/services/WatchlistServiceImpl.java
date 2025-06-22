@@ -2,11 +2,13 @@ package qianqian.zhou.watchlistbackend.services;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import qianqian.zhou.watchlistbackend.domain.Watchlist;
 import qianqian.zhou.watchlistbackend.mappers.WatchlistMapper;
 import qianqian.zhou.watchlistbackend.models.WatchlistDTO;
 import qianqian.zhou.watchlistbackend.repositories.WatchlistRepository;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 /**
@@ -32,9 +34,10 @@ public class WatchlistServiceImpl implements WatchlistService {
     }
 
     @Override
-    public boolean removeFromWatchlistById(Long id) {
-        if (watchlistRepository.existsById(id)) {
-            watchlistRepository.deleteById(id);
+    public boolean removeFromWatchlistBySymbol(String symbol) {
+        Optional<Watchlist> stock = watchlistRepository.findBySymbol(symbol);
+        if (stock.isPresent()) {
+            watchlistRepository.delete(stock.get());
             return true;
         }
         return false;
