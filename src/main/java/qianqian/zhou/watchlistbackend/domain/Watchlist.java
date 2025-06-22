@@ -7,7 +7,7 @@ import jakarta.persistence.Id;
 import lombok.*;
 
 /**
- * Entity class represents a stock added to the user Waitlist.(table in database for persistence)
+ * Entity class represents a stock added to the user Watchlist.(table in database for persistence)
  *
  * Contains info of a stock (company name, symbol, current price).
  *
