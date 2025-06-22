@@ -1,0 +1,52 @@
+[
+  {
+    "company name": "Apple Inc.",
+    "symbol": "AAPL",
+    "price": 150.25
+  },
+  {
+    "company name": "Amazon.com Inc.",
+    "symbol": "AMZN",
+    "price": 3250.78
+  },
+  {
+    "company name": "Tesla Inc.",
+    "symbol": "TSLA",
+    "price": 785.42
+  },
+  {
+    "company name": "Microsoft Corporation",
+    "symbol": "MSFT",
+    "price": 265.88
+  },
+  {
+    "company name": "Alphabet Inc. (Class C)",
+    "symbol": "GOOG",
+    "price": 2487.12
+  },
+  {
+    "company name": "Bank of America Corporation",
+    "symbol": "BAC",
+    "price": 42.39
+  },
+  {
+    "company name": "Meta Platforms Inc.",
+    "symbol": "META",
+    "price": 182.54
+  },
+  {
+    "company name": "Johnson & Johnson",
+    "symbol": "JNJ",
+    "price": 168.73
+  },
+  {
+    "company name": "Berkshire Hathaway Inc. (Class B)",
+    "symbol": "BRK.B",
+    "price": 330800
+  },
+  {
+    "company name": "Netflix Inc.",
+    "symbol": "NFLX",
+    "price": 201.11
+  }
+]
