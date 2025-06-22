@@ -9,6 +9,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 
+/**
+ * Implementation of StockDataService that loads mock stock data from JSON file once application starts.
+ * JSON file will be structured as a list of stock objects.
+ */
 @Service
 public class StockDataServiceImpl implements StockDataService{
 
