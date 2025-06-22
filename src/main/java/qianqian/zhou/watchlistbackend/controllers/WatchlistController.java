@@ -33,9 +33,8 @@ public class WatchlistController {
         WatchlistDTO addedStock = watchlistService.addToWatchlist(watchlistMapper
                 .watchlistToWatchlistDto(watchlist));
 
-        Watchlist added = watchlistMapper.watchlistDtoToWatchlist(addedStock);
         HttpHeaders headers = new HttpHeaders();
-        headers.add("Location", "/api/watchlist/" + added.getId().toString());
+        headers.add("Location", "/api/watchlist/" + addedStock.getId());
         return new ResponseEntity<>(addedStock, headers, HttpStatus.CREATED);
     }
 
