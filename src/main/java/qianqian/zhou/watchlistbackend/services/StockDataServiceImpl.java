@@ -20,7 +20,7 @@ public class StockDataServiceImpl implements StockDataService{
 
     public StockDataServiceImpl() throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
-        InputStream inputStream = getClass().getClassLoader().getResourceAsStream("/data/stocks.json");
+        InputStream inputStream = getClass().getClassLoader().getResourceAsStream("data/stocks.json");
         this.stockDataList = objectMapper.readValue(inputStream, new TypeReference<List<StockData>>() {
         });
     }
