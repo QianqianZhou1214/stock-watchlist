@@ -29,6 +29,10 @@ public class WatchlistServiceImpl implements WatchlistService {
 
     @Override
     public WatchlistDTO addToWatchlist(WatchlistDTO watchlistDTO) {
+        Optional<Watchlist> existing = watchlistRepository.findBySymbol(watchlistDTO.getSymbol());
+        if (existing.isPresent()) {
+            return watchlistMapper.watchlistToWatchlistDto(existing.get());
+        }
         return watchlistMapper.watchlistToWatchlistDto(watchlistRepository
                 .save(watchlistMapper.watchlistDtoToWatchlist(watchlistDTO)));
     }
