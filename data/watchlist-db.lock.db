@@ -1,6 +1,6 @@
 #FileLock
-#Sun Jun 22 19:51:15 CEST 2025
-hostName=zhouqiandiannao.fritz.box
-id=19798c40e106a1113ff988ffea93987f9ea5f9b7aa5
+#Mon Jun 23 12:25:14 UTC 2025
+hostName=localhost
+id=1979cbff1041dcc5416612c223db3ab40815e39efb8
 method=file
-server=192.168.178.25\:51907
+server=localhost\:51166
