@@ -2,6 +2,7 @@ package qianqian.zhou.watchlistbackend.services;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 import qianqian.zhou.watchlistbackend.models.StockData;
 
@@ -17,6 +18,7 @@ import java.util.stream.Collectors;
  * Method to search stocks by stock symbols or company names.
  */
 @Service
+@ConditionalOnProperty(name = "stock.data.provider", havingValue = "mock", matchIfMissing = true)
 public class StockDataServiceImpl implements StockDataService{
 
     private final List<StockData> stockDataList;
