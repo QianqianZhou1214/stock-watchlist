@@ -1,0 +1,65 @@
+package qianqian.zhou.watchlistbackend.services;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+import qianqian.zhou.watchlistbackend.models.StockData;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+@ConditionalOnProperty(name = "stock.data.provider", havingValue = "yahoo")
+public class YahooStockDataServiceImpl implements StockDataService{
+
+    private final RestTemplate restTemplate;
+    private final ObjectMapper objectMapper;
+
+    @Value("${yahoo.api.url}")
+    private String apiURL;
+
+    @Override
+    public List<StockData> getAllStocks() {
+        List<StockData> stockDataList = new ArrayList<>();
+        try {
+            ResponseEntity<String> resp = restTemplate.exchange(
+                    apiURL,
+                    HttpMethod.GET,
+                    HttpEntity.EMPTY,
+                    String.class
+            );
+            System.out.println("RESPONSE:");
+            System.out.println(resp.getBody());
+
+            JsonNode root = objectMapper.readTree(resp.getBody());
+
+            for (JsonNode node : root) {
+                StockData stock = new StockData();
+                stock.setCompanyName(node.path("longName").asText());
+                stock.setSymbol(node.path("symbol").asText());
+                stock.setCurrentPrice(node.path("regularMarketPrice").asDouble());
+                stockDataList.add(stock);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return stockDataList;
+    }
+
+    @Override
+    public List<StockData> searchStocks(String text) {
+        return getAllStocks().stream()
+                .filter(stockData ->
+                        stockData.getCompanyName().toLowerCase().contains(text.toLowerCase()) ||
+                        stockData.getSymbol().toLowerCase().contains(text.toLowerCase()))
+                .toList();
+    }
+}

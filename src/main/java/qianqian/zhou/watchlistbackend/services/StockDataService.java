@@ -1,5 +1,6 @@
 package qianqian.zhou.watchlistbackend.services;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import qianqian.zhou.watchlistbackend.models.StockData;
 
 import java.util.List;
