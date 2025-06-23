@@ -36,16 +36,15 @@ public class YahooStockDataServiceImpl implements StockDataService{
                     HttpEntity.EMPTY,
                     String.class
             );
-            System.out.println("RESPONSE:");
-            System.out.println(resp.getBody());
 
             JsonNode root = objectMapper.readTree(resp.getBody());
+            JsonNode results = root.path("body");
 
-            for (JsonNode node : root) {
+            for (JsonNode node : results) {
                 StockData stock = new StockData();
-                stock.setCompanyName(node.path("longName").asText());
+                stock.setCompanyName(node.path("name").asText());
                 stock.setSymbol(node.path("symbol").asText());
-                stock.setCurrentPrice(node.path("regularMarketPrice").asDouble());
+                stock.setCurrentPrice(parsingPrice(node.path("lastsale").asText()));
                 stockDataList.add(stock);
             }
         } catch (Exception e) {
@@ -61,5 +60,10 @@ public class YahooStockDataServiceImpl implements StockDataService{
                         stockData.getCompanyName().toLowerCase().contains(text.toLowerCase()) ||
                         stockData.getSymbol().toLowerCase().contains(text.toLowerCase()))
                 .toList();
+    }
+
+    public double parsingPrice(String price) {
+        return Double.parseDouble(price.replace("$", "")
+                .replace(",", ""));
     }
 }
