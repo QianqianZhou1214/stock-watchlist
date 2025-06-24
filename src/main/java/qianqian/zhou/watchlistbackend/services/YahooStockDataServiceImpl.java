@@ -10,6 +10,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.util.UriComponentsBuilder;
 import qianqian.zhou.watchlistbackend.models.StockData;
 
 import java.util.ArrayList;
@@ -33,6 +34,7 @@ public class YahooStockDataServiceImpl implements StockDataService{
 
     @Override
     public List<StockData> getAllStocks() {
+
         List<StockData> stockDataList = new ArrayList<>();
         try {
             ResponseEntity<String> resp = restTemplate.exchange(
@@ -55,6 +57,8 @@ public class YahooStockDataServiceImpl implements StockDataService{
         } catch (Exception e) {
             e.printStackTrace();
         }
+
+
         return stockDataList;
     }
 
