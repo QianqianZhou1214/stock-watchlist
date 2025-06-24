@@ -12,6 +12,9 @@ import qianqian.zhou.watchlistbackend.services.WatchlistService;
 
 import java.util.List;
 
+/**
+ * REST Controller for accessing Watchlist, adding to list, removing from list.
+ */
 @RestController
 @RequestMapping("/api/watchlist")
 @RequiredArgsConstructor

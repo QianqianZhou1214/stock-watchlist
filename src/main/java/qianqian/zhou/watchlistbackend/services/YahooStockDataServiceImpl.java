@@ -15,6 +15,11 @@ import qianqian.zhou.watchlistbackend.models.StockData;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * A Yahoo API integration and implementation of StockDataService interface.
+ * Fetching stock data from the Yahoo Finance API via RapidAPI.
+ * This bean is conditionally loaded based on the application property 'stock.data.provider=yahoo'.
+ */
 @Service
 @RequiredArgsConstructor
 @ConditionalOnProperty(name = "stock.data.provider", havingValue = "yahoo")
@@ -62,6 +67,11 @@ public class YahooStockDataServiceImpl implements StockDataService{
                 .toList();
     }
 
+    /**
+     * Parses a price string into a double value.
+     * @param price the price string with formating symbols
+     * @return numeric value is returned in double type.
+     */
     public double parsingPrice(String price) {
         return Double.parseDouble(price.replace("$", "")
                 .replace(",", ""));

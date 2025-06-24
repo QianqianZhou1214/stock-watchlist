@@ -7,6 +7,10 @@ import qianqian.zhou.watchlistbackend.services.StockDataService;
 
 import java.util.List;
 
+/**
+ * REST Controller for accessing stock data, used by frontend.
+ * Providing endpoints to retrieve all stock data and search stock data by query.
+ */
 @RestController
 @RequestMapping("/api/stocks")
 @RequiredArgsConstructor
