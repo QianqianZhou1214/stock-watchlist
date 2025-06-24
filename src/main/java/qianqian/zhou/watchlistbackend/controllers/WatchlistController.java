@@ -40,8 +40,12 @@ public class WatchlistController {
 
     @DeleteMapping("/{symbol}")
     public ResponseEntity<String> deleteFromWatchlist(@PathVariable("symbol") String symbol) {
-        watchlistService.removeFromWatchlistBySymbol(symbol);
-        return ResponseEntity.ok("Removed successfully!");
+        boolean removed = watchlistService.removeFromWatchlistBySymbol(symbol);
+        if(removed) {
+            return ResponseEntity.ok("Removed successfully!");
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Symbol not found");
+        }
 
     }
 
